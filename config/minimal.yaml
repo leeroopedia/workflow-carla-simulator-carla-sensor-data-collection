@@ -1,0 +1,30 @@
+# Minimal configuration - single RGB camera only
+# Good for quick testing and validation
+
+server:
+  host: "localhost"
+  port: 2000
+  timeout: 10.0
+
+simulation:
+  synchronous_mode: true
+  fixed_delta_seconds: 0.1  # 10 Hz
+  no_rendering_mode: false
+
+vehicle:
+  blueprint_filter: "vehicle.*"
+  autopilot: true
+
+num_frames: 50
+output_dir: "output"
+
+sensors:
+  front_rgb:
+    type: "sensor.camera.rgb"
+    attributes:
+      image_size_x: "640"
+      image_size_y: "480"
+      fov: "90"
+    transform:
+      location: { x: 1.5, y: 0.0, z: 2.4 }
+      rotation: { pitch: 0.0, yaw: 0.0, roll: 0.0 }

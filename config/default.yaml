@@ -1,0 +1,91 @@
+# CARLA Sensor Data Collection - Default Configuration
+# ====================================================
+
+# CARLA server connection
+server:
+  host: "localhost"
+  port: 2000
+  timeout: 10.0
+
+# Simulation settings
+simulation:
+  synchronous_mode: true
+  fixed_delta_seconds: 0.05  # 20 Hz capture rate
+  no_rendering_mode: false    # Set true for headless data collection
+
+# Vehicle settings
+vehicle:
+  blueprint_filter: "vehicle.tesla.model3"
+  autopilot: true
+
+# Number of frames to collect (0 = unlimited, Ctrl+C to stop)
+num_frames: 200
+
+# Output directory for collected data
+output_dir: "output"
+
+# Sensor configurations
+# Each sensor entry specifies: type, attributes, and mounting transform
+sensors:
+  # Front-facing RGB camera
+  front_rgb:
+    type: "sensor.camera.rgb"
+    attributes:
+      image_size_x: "1280"
+      image_size_y: "720"
+      fov: "90"
+    transform:
+      location: { x: 1.5, y: 0.0, z: 2.4 }
+      rotation: { pitch: 0.0, yaw: 0.0, roll: 0.0 }
+
+  # Front-facing depth camera
+  front_depth:
+    type: "sensor.camera.depth"
+    attributes:
+      image_size_x: "1280"
+      image_size_y: "720"
+      fov: "90"
+    transform:
+      location: { x: 1.5, y: 0.0, z: 2.4 }
+      rotation: { pitch: 0.0, yaw: 0.0, roll: 0.0 }
+
+  # Front-facing semantic segmentation camera
+  front_semseg:
+    type: "sensor.camera.semantic_segmentation"
+    attributes:
+      image_size_x: "1280"
+      image_size_y: "720"
+      fov: "90"
+    transform:
+      location: { x: 1.5, y: 0.0, z: 2.4 }
+      rotation: { pitch: 0.0, yaw: 0.0, roll: 0.0 }
+
+  # Roof-mounted LiDAR
+  lidar:
+    type: "sensor.lidar.ray_cast"
+    attributes:
+      channels: "64"
+      range: "100"
+      points_per_second: "1200000"
+      rotation_frequency: "20"
+      upper_fov: "10"
+      lower_fov: "-30"
+    transform:
+      location: { x: 0.0, y: 0.0, z: 2.5 }
+      rotation: { pitch: 0.0, yaw: 0.0, roll: 0.0 }
+
+  # GNSS sensor
+  gnss:
+    type: "sensor.other.gnss"
+    attributes: {}
+    transform:
+      location: { x: 0.0, y: 0.0, z: 0.0 }
+      rotation: { pitch: 0.0, yaw: 0.0, roll: 0.0 }
+
+  # IMU sensor
+  imu:
+    type: "sensor.other.imu"
+    attributes: {}
+    transform:
+      location: { x: 0.0, y: 0.0, z: 0.0 }
+      rotation: { pitch: 0.0, yaw: 0.0, roll: 0.0 }

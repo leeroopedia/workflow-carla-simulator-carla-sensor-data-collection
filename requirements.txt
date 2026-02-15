@@ -1,0 +1,11 @@
+# CARLA Python API (install from CARLA distribution or pip)
+# carla>=0.9.15
+
+# Core dependencies
+numpy<2.0
+PyYAML>=6.0
+
+# Optional: visualization
+# pygame>=2.1
+# open3d>=0.17
+# matplotlib>=3.5
